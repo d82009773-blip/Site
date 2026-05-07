@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Тест</title>
+
+<style>
+
+body{
+    font-family: Times New Roman;
+    margin:20px;
+}
+
+/* форма скрыта */
+#register{
+    display:none;
+}
+
+/* анимация */
+.title{
+    text-align:center;
+    font-size:28px;
+    animation: anim 3s infinite;
+    margin-bottom:15px;
+}
+
+@keyframes anim{
+    0%{color:red;}
+    50%{color:blue;}
+    100%{color:green;}
+}
+
+/* проверка */
+.good{
+    background:lightgreen;
+}
+
+.bad{
+    background:pink;
+}
+
+fieldset{
+    margin-bottom:15px;
+}
+
+textarea{
+    resize:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<script>
+
+alert("Увага!!!");
+
+var s;
+var i = 0;
+
+s = confirm("2+2=4 ?");
+
+if(s == true){
+    alert("Правильно");
+    i++;
+}
+else{
+    alert("Неправильно");
+}
+
+s = confirm("2+3=6 ?");
+
+if(s == false){
+    alert("Правильно");
+    i++;
+}
+else{
+    alert("Неправильно");
+}
+
+s = confirm("2+4=6 ?");
+
+if(s == true){
+    alert("Правильно");
+    i++;
+}
+else{
+    alert("Неправильно");
+}
+
+s = prompt("2+2 = ?","");
+
+if(s == 4){
+    alert("Правильно");
+    i++;
+}
+else{
+    alert("Неправильно");
+}
+
+s = prompt("2+3 = ?","");
+
+if(s == 5){
+    alert("Правильно");
+    i++;
+}
+else{
+    alert("Неправильно");
+}
+
+s = prompt("2+4 = ?","");
+
+if(s == 6){
+    alert("Правильно");
+    i++;
+}
+else{
+    alert("Неправильно");
+}
+
+/* сообщения */
+
+if(i == 6){
+    alert("Відмінно");
+}
+else if(i >= 4){
+    alert("Добре");
+}
+else{
+    alert("Погано");
+}
+
+</script>
+
+
+<!-- РЕГИСТРАЦИЯ -->
+
+<div id="register">
+
+<div class="title">
+Джадан Марія
+</div>
+
+<form>
+
+<fieldset>
+
+<legend>Коротко про себе</legend>
+
+Ім'я:
+<br>
+
+<input type="text" id="name" maxlength="15">
+
+<br><br>
+
+Прізвище:
+<br>
+
+<input type="text" id="surname" maxlength="20">
+
+<br><br>
+
+Стать
+
+<br><br>
+
+<input type="radio" name="sex"> Чоловіча
+<input type="radio" name="sex"> Жіноча
+
+<br><br>
+
+Вік
+
+<input type="number" id="age" min="1" max="99">
+
+років
+
+</fieldset>
+
+
+
+<fieldset>
+
+<legend>Детальніше про себе</legend>
+
+<input type="radio" name="people"> Молодий чоловік
+<br>
+
+<input type="radio" name="people"> Дівчина
+
+<br><br>
+
+Дата народження:
+<input type="date">
+
+<br><br>
+
+Сімейний стан:
+<input type="text">
+
+<br><br>
+
+Соціальний статус:
+<input type="text">
+
+<br><br>
+
+Місце проживання:
+<input type="text">
+
+<br><br>
+
+Що Ви зазвичай робите на вихідних
+
+<br><br>
+
+<input type="checkbox"> Гуляю
+<br>
+
+<input type="checkbox"> Ходжу на рибалку
+<br>
+
+<input type="checkbox"> Граю в ігри
+
+<br><br>
+
+Розповісти про форми в книзі присвяченій HTML :
+
+<br><br>
+
+<select>
+
+<option>Сайт</option>
+<option>Книга</option>
+<option>HTML</option>
+
+</select>
+
+<br><br>
+
+Скільки книг Ви прочитали за своє життя:
+
+<br><br>
+
+<input type="radio" name="book"> 0-10
+<br>
+
+<input type="radio" name="book"> 11-20
+<br>
+
+<input type="radio" name="book"> 21-50
+<br>
+
+<input type="radio" name="book"> 50+
+
+<br><br>
+
+Ваші коментарі (Не більше 100 знаків)
+
+<br><br>
+
+<textarea rows="5" cols="30" maxlength="100"></textarea>
+
+<br><br>
+
+<select size="3">
+
+<option>Перша позиція</option>
+<option>Друга позиція</option>
+<option>Третя позиція</option>
+
+</select>
+
+</fieldset>
+
+
+
+<fieldset>
+
+<legend>І на завершення</legend>
+
+Email:
+
+<br><br>
+
+<input type="text" id="email">
+
+<br><br>
+
+<input type="submit" value="Відправити">
+
+</fieldset>
+
+</form>
+
+</div>
+
+
+
+<script>
+
+/* показать форму */
+
+document.getElementById("register").style.display = "block";
+
+/* проверка */
+
+var n = document.getElementById("name");
+var sname = document.getElementById("surname");
+var a = document.getElementById("age");
+var e = document.getElementById("email");
+
+n.oninput = function(){
+
+    if(n.value.length >= 3){
+        n.className = "good";
+    }
+    else{
+        n.className = "bad";
+    }
+
+}
+
+sname.oninput = function(){
+
+    if(sname.value.length >= 3){
+        sname.className = "good";
+    }
+    else{
+        sname.className = "bad";
+    }
+
+}
+
+a.oninput = function(){
+
+    if(a.value >= 1 && a.value <= 99){
+        a.className = "good";
+    }
+    else{
+        a.className = "bad";
+    }
+
+}
+
+e.oninput = function(){
+
+if(e.value.indexOf("@") != -1){
+        e.className = "good";
+    }
+    else{
+        e.className = "bad";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
